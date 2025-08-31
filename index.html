@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moumen ZwD - عرض كهربائي مذهل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* تأثير المطر الرمزي المعدل */
+        .code-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .code-char {
+            position: absolute;
+            color: #0f0;
+            font-size: 16px;
+            opacity: .8;
+            text-shadow: 0 0 5px #0f0;
+            animation: fall linear forwards;
+            transition: opacity 0.3s;
+        }
+        
+        .code-char:nth-child(4n) {
+            color: #0ff;
+        }
+        
+        .code-char:nth-child(3n) {
+            color: #f0f;
+        }
+        
+        .code-char:nth-child(5n) {
+            color: #ff0;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* حاوية الاسم مع تأثيرات متطورة */
+        .name-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            perspective: 1000px;
+        }
+        
+        #name {
+            font-size: 5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #0f0;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            opacity: 0;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+        
+        #name:hover {
+            transform: scale(1.1) rotateX(5deg) rotateY(5deg);
+        }
+        
+        .flicker {
+            animation: flicker .1s infinite alternate, electric .15s infinite, shake 0.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 10%, 11%, 13%, 15%, 20%, 21%, 65%, 67%, 69%, 71%, 90%, 92%, 94%, 96%, 98%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0;
+            }
+            12%, 14%, 66%, 68%, 70%, 91%, 93%, 95%, 97%, 99% {
+                opacity: .1;
+                text-shadow: none;
+            }
+        }
+        
+        @keyframes electric {
+            0% {
+                transform: translateX(-2px) translateY(1px);
+            }
+            25% {
+                transform: translateX(3px) translateY(-2px);
+            }
+            50% {
+                transform: translateX(-3px) translateY(2px);
+            }
+            75% {
+                transform: translateX(1px) translateY(-3px);
+            }
+            100% {
+                transform: translateX(-1px) translateY(3px);
+            }
+        }
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(-5px);
+            }
+            100% {
+                transform: translateX(5px);
+            }
+        }
+        
+        .final {
+            opacity: 1 !important;
+            text-shadow: 0 0 15px #0f0, 0 0 30px #0f0, 0 0 45px #0f0 !important;
+            animation: finalPulse 2s infinite alternate, glow 3s infinite alternate !important;
+            transform: none !important;
+        }
+        
+        @keyframes finalPulse {
+            from {
+                transform: scale(1);
+                text-shadow: 0 0 15px #0f0, 0 0 30px #0f0, 0 0 45px #0f0;
+            }
+            to {
+                transform: scale(1.05);
+                text-shadow: 0 0 25px #0f0, 0 0 50px #0f0, 0 0 75px #0f0;
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+        
+        /* تأثيرات الشرارات الكهربائية المحسنة */
+        .electric-spark {
+            position: absolute;
+            background: rgba(0, 255, 0, .7);
+            box-shadow: 0 0 20px #0f0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 3;
+            animation: sparkFade 0.3s forwards;
+        }
+        
+        @keyframes sparkFade {
+            to {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+        
+        /* تأثير الخطأ المحسن */
+        .glitch-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), 
+                        linear-gradient(-45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000);
+            background-size: 10px 10px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 4;
+            mix-blend-mode: overlay;
+        }
+        
+        /* عناصر التحكم بالموسيقى المعدلة */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 0, .2);
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 10;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+        
+        .audio-control:hover {
+            background: rgba(0, 255, 0, .3);
+            transform: scale(1.05);
+        }
+        
+        /* تأثير الانفجار النهائي المحسن */
+        .final-explosion {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 0, .1);
+            box-shadow: 0 0 100px 60px rgba(0, 255, 0, .2);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        /* شبكة خطوط الطاقة */
+        .energy-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+            animation: gridMove 20s infinite linear;
+        }
+        
+        @keyframes gridMove {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 50px 50px;
+            }
+        }
+        
+        /* تأثيرات إضافية للشاشة */
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(255, 255, 255, 0.03) 50%, 
+                rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            z-index: 6;
+            pointer-events: none;
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: #0f0;
+            box-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            z-index: 11;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* رسالة تفاعلية */
+        .interactive-message {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            max-width: 250px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="energy-grid"></div>
+    <div class="code-rain" id="codeRain"></div>
+    <div class="glitch-effect" id="glitch"></div>
+    <div class="scanlines"></div>
+    <div class="final-explosion" id="finalExplosion"></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="name-container">
+        <h1 id="name" onclick="goToWebsite()">Moumen ZwD</h1>
+    </div>
+    <button class="audio-control" onclick="toggleAudio()">تشغيل/إيقاف الصوت</button>
+    <div class="interactive-message" id="interactiveMessage"></div>
+
+    <script>
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let audioEnabled = true;
+        let ambientSound = null;
+        let isFinalStage = false;
+        
+        // تحسين تأثير مطر الرموز
+        function createCodeRain() {
+            const container = document.getElementById("codeRain");
+            const chars = "010101{}[]()<>;:=+-*/'\"$%&@#!?阿拉伯B程E手";
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const charElement = document.createElement("div");
+                    charElement.className = "code-char";
+                    charElement.textContent = chars[Math.floor(Math.random() * chars.length)];
+                    
+                    const fontSize = Math.floor(Math.random() * 20) + 14;
+                    charElement.style.fontSize = `${fontSize}px`;
+                    
+                    const leftPos = Math.random() * 100;
+                    charElement.style.left = `${leftPos}vw`;
+                    
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 5 + 5;
+                    
+                    charElement.style.animationDuration = `${duration}s`;
+                    charElement.style.animationDelay = `${delay}s`;
+                    
+                    // تأثير توهج عشوائي
+                    if (Math.random() > 0.8) {
+                        charElement.style.textShadow = "0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0";
+                    }
+                    
+                    container.appendChild(charElement);
+                    
+                    setTimeout(() => {
+                        charElement.remove();
+                    }, (duration + delay) * 1000);
+                }, 100 * i);
+            }
+        }
+        
+        function startCodeRain() {
+            createCodeRain();
+            setInterval(createCodeRain, 7000);
+        }
+        
+        // تحسين تأثير الشرارات الكهربائية
+        function createSparks(count = 15, intensity = 1) {
+            const nameRect = document.getElementById("name").getBoundingClientRect();
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const spark = document.createElement("div");
+                    spark.className = "electric-spark";
+                    
+                    const size = (5 + 10 * Math.random()) * intensity;
+                    spark.style.width = `${size}px`;
+                    spark.style.height = `${size}px`;
+                    
+                    const xPos = Math.random() * nameRect.width + nameRect.left;
+                    const yPos = Math.random() * nameRect.height + nameRect.top;
+                    
+                    spark.style.left = `${xPos}px`;
+                    spark.style.top = `${yPos}px`;
+                    
+                    // ألوان متنوعة للشرارات
+                    if (Math.random() > 0.7) {
+                        spark.style.background = "rgba(0, 255, 255, 0.7)";
+                        spark.style.boxShadow = "0 0 20px #0ff";
+                    } else if (Math.random() > 0.5) {
+                        spark.style.background = "rgba(255, 0, 255, 0.7)";
+                        spark.style.boxShadow = "0 0 20px #f0f";
+                    }
+                    
+                    document.body.appendChild(spark);
+                    
+                    if (audioEnabled) playSparkSound();
+                    
+                    setTimeout(() => {
+                        spark.remove();
+                    }, 300);
+                }, 100 * i);
+            }
+        }
+        
+        // تحسين الأصوات
+        function playSparkSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = "sawtooth";
+            oscillator.frequency.setValueAtTime(800 + 1000 * Math.random(), audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+        
+        function playElectricSound() {
+            if (!audioEnabled) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = "square";
+            oscillator.frequency.setValueAtTime(150 + 200 * Math.random(), audioContext.currentTime);
+            
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+        
+        function playScaryFinalSound() {
+            if (!audioEnabled) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            const filter = audioContext.createBiquadFilter();
+            
+            oscillator.type = "sawtooth";
+            oscillator.frequency.setValueAtTime(80, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(120, audioContext.currentTime + 0.5);
+            
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(600, audioContext.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 2);
+            
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.8, audioContext.currentTime + 0.3);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 3);
+            
+            oscillator.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 3);
+            
+            // إضافة ضوضاء إضافية
+            const duration = 2;
+            const sampleRate = audioContext.sampleRate;
+            const buffer = audioContext.createBuffer(1, sampleRate * duration, sampleRate);
+            const data = buffer.getChannelData(0);
+            
+            for (let i = 0; i < buffer.length; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            
+            const noise = audioContext.createBufferSource();
+            noise.buffer = buffer;
+            
+            const bandpass = audioContext.createBiquadFilter();
+            bandpass.type = "bandpass";
+            bandpass.frequency.value = 400;
+            
+            const noiseGain = audioContext.createGain();
+            noiseGain.gain.setValueAtTime(0, audioContext.currentTime);
+            noiseGain.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.2);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.5);
+            
+            noise.connect(bandpass);
+            bandpass.connect(noiseGain);
+            noiseGain.connect(audioContext.destination);
+            
+            noise.start();
+        }
+        
+        function playAmbientSound() {
+            if (!audioEnabled) return null;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(60, audioContext.currentTime);
+            
+            gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.start();
+            
+            return {
+                oscillator: oscillator,
+                gainNode: gainNode
+            };
+        }
+        
+        // تحسين الرسوميات المتحركة للاسم
+        function animateName() {
+            const nameElement = document.getElementById("name");
+            const glitchElement = document.getElementById("glitch");
+            const explosionElement = document.getElementById("finalExplosion");
+            const progressBar = document.getElementById("progressBar");
+            
+            // تحديث شريط التقدم
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += 0.5;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        progressBar.style.opacity = 0;
+                    }, 1000);
+                }
+            }, 25);
+            
+            setTimeout(() => {
+                nameElement.style.opacity = "1";
+                showMessage("جاري تحميل التأثيرات...");
+                
+                let flickerInterval = setInterval(() => {
+                    nameElement.classList.toggle("flicker");
+                    createSparks(10, 1.2);
+                    playElectricSound();
+                    
+                    glitchElement.style.opacity = 0.3 * Math.random();
+                    setTimeout(() => {
+                        glitchElement.style.opacity = 0;
+                    }, 50);
+                }, 200);
+                
+                setTimeout(() => {
+                    clearInterval(flickerInterval);
+                    nameElement.classList.remove("flicker");
+                    nameElement.classList.add("final");
+                    isFinalStage = true;
+                    
+                    showMessage("اكتمل التحميل! انقر للانتقال إلى الموقع");
+                    
+                    explosionElement.style.animation = "none";
+                    setTimeout(() => {
+                        explosionElement.style.width = "200vmax";
+                        explosionElement.style.height = "200vmax";
+                        explosionElement.style.opacity = "1";
+                        explosionElement.style.transition = "all 2s ease-out";
+                        
+                        setTimeout(() => {
+                            explosionElement.style.opacity = "0";
+                        }, 2000);
+                    }, 10);
+                    
+                    playScaryFinalSound();
+                    
+                    // استمرار تأثيرات خفيفة بعد الانتهاء
+                    setInterval(() => {
+                        if (isFinalStage && Math.random() > 0.7) {
+                            createSparks(3, 0.7);
+                        }
+                    }, 1000);
+                    
+                }, 5000);
+            }, 2000);
+        }
+        
+        // وظائف مساعدة جديدة
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            
+            if (audioEnabled) {
+                if (audioContext.state === "suspended") {
+                    audioContext.resume();
+                }
+                if (!ambientSound) {
+                    ambientSound = playAmbientSound();
+                }
+                showMessage("الصوت مفعل");
+            } else {
+                if (ambientSound) {
+                    ambientSound.oscillator.stop();
+                    ambientSound = null;
+                }
+                showMessage("الصوت معطل");
+            }
+        }
+        
+        function showMessage(text) {
+            const messageElement = document.getElementById("interactiveMessage");
+            messageElement.textContent = text;
+            messageElement.style.opacity = 1;
+            
+            setTimeout(() => {
+                messageElement.style.opacity = 0;
+            }, 3000);
+        }
+        
+        function goToWebsite() {
+            if (!isFinalStage) {
+                showMessage("التحميل لم يكتمل بعد...");
+                return;
+            }
+            
+            showMessage("جاري الانتقال إلى الموقع...");
+            
+            // تأثيرات الخروج
+            document.body.style.transition = "all 1s ease";
+            document.body.style.opacity = 0;
+            
+            setTimeout(() => {
+                window.location.href = "https://mohamedzouad391-ctrl.github.io/Moumen-Zouad/";
+            }, 1000);
+        }
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            startCodeRain();
+            animateName();
+            ambientSound = playAmbientSound();
+            
+            // إضافة تفاعلية إضافية مع حركة الماوس
+            document.addEventListener("mousemove", (e) => {
+                if (isFinalStage && Math.random() > 0.95) {
+                    const spark = document.createElement("div");
+                    spark.className = "electric-spark";
+                    
+                    const size = 3 + 7 * Math.random();
+                    spark.style.width = `${size}px`;
+                    spark.style.height = `${size}px`;
+                    
+                    spark.style.left = `${e.pageX}px`;
+                    spark.style.top = `${e.pageY}px`;
+                    
+                    document.body.appendChild(spark);
+                    
+                    setTimeout(() => {
+                        spark.remove();
+                    }, 300);
+                }
+            });
+        };
+    </script>
+</body>
+</html>
